@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>True Labot - ตรวจวัดสุขภาพหลอดเลือดจาก PPG</title>
+<meta name="description" content="เว็บแอปสาธิตการวิเคราะห์สัญญาณ PPG เพื่อประมาณอายุหลอดเลือด, PWV, ชีพจร, ความดันโลหิต และ BMI" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ================= HOME ================= -->
+  <div id="page-home" class="page active">
+    <div class="top-bar">
+      <div class="greeting-block">
+        <div class="avatar"><span id="avatar-initials">กช</span></div>
+        <div>
+          <p id="greeting-text" class="greeting-text">สวัสดีตอนเช้า</p>
+          <p id="greeting-name" class="greeting-name">คุณผู้ใช้งาน</p>
+        </div>
+      </div>
+      <button id="bell-btn" class="icon-btn" onclick="toggleNotifications()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v3.2c0 .8-.3 1.6-.9 2.2L6 14h12l-1.1-1.6c-.6-.6-.9-1.4-.9-2.2V7a4 4 0 0 0-4-4z"/><path d="M10 17a2 2 0 0 0 4 0"/></svg>
+      </button>
+      <div id="notif-panel" class="notif-panel">
+        <div class="notif-item"><strong>ถึงเวลาวัดค่าประจำวัน</strong>วันนี้คุณยังไม่ได้วัดค่าสุขภาพ</div>
+        <div class="notif-item"><strong>รายงานประจำสัปดาห์พร้อมแล้ว</strong>ดูแนวโน้มสุขภาพหลอดเลือดของคุณ</div>
+      </div>
+    </div>
+
+    <div id="vascular-card" class="card vascular-card"></div>
+
+    <div class="section-header">
+      <h3>ค่าชีพจรและสุขภาพ</h3>
+      <a href="#" onclick="navigateTo('page-reports');return false;">ทั้งหมด</a>
+    </div>
+    <div id="stats-grid" class="stats-grid"></div>
+  </div>
+
+  <!-- ================= MEASURE (overlay) ================= -->
+  <div id="page-measure" class="page"></div>
+
+  <!-- ================= REPORTS ================= -->
+  <div id="page-reports" class="page">
+    <div class="page-title-bar"><h2>รายงานสุขภาพ</h2></div>
+    <div id="reports-body"></div>
+  </div>
+
+  <!-- ================= REPORT DETAIL ================= -->
+  <div id="page-report-detail" class="page"></div>
+
+  <!-- ================= AI CHAT ================= -->
+  <div id="page-chat" class="page chat-page">
+    <div class="page-title-bar"><h2>แชท AI สุขภาพ</h2></div>
+    <p class="chat-disclaimer">* ตัวอย่างการสนทนาแบบเดโม ยังไม่เชื่อมต่อ AI จริง</p>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-input-bar">
+      <input id="chat-input" type="text" placeholder="พิมพ์คำถามเกี่ยวกับสุขภาพหลอดเลือด..." />
+      <button id="chat-send">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 21 3l-8 18-2-8-8-2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= NEWS ================= -->
+  <div id="page-news" class="page">
+    <div class="page-title-bar"><h2>ข่าวสารสุขภาพ</h2></div>
+    <div id="news-list"></div>
+  </div>
+
+  <!-- ================= PROFILE ================= -->
+  <div id="page-profile" class="page">
+    <div class="page-title-bar"><h2>โปรไฟล์</h2></div>
+    <div id="profile-body"></div>
+  </div>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <nav id="bottom-nav" class="bottom-nav">
+    <button class="nav-item active" data-page="page-home">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h5v-5h2v5h5v-9"/></svg>
+      <span>หน้าหลัก</span>
+    </button>
+    <button class="nav-item" data-page="page-reports">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+      <span>รายงาน</span>
+    </button>
+    <button class="nav-item" data-page="page-chat">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4z"/></svg>
+      <span>แชท AI</span>
+    </button>
+    <button class="nav-item" data-page="page-news">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="12" x2="13" y2="12"/><line x1="7" y1="15" x2="11" y2="15"/><line x1="16" y1="9" x2="16" y2="15"/></svg>
+      <span>ข่าวสาร</span>
+    </button>
+    <button class="nav-item" data-page="page-profile">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.3"/><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/></svg>
+      <span>โปรไฟล์</span>
+    </button>
+  </nav>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ppg-engine.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/gauge.js"></script>
+<script src="js/home.js"></script>
+<script src="js/measure.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/news.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
